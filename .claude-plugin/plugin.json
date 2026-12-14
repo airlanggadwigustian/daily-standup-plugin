@@ -2,7 +2,7 @@
   "name": "daily-standup",
   "displayName": "Daily Standup",
   "description": "Write your daily standup: what you did on the previous working day (from your git commits and Jira activity) and what to do today (your open and in-progress Jira tickets).",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "Airlangga Dwi Gustian",
     "url": "https://github.com/airlanggadwigustian"

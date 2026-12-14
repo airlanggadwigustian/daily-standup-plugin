@@ -31,6 +31,16 @@ Ask *"bikin daily dong"* or *"what did I work on yesterday?"* and get something 
 
 Nothing is invented. If there is no activity, it says so and asks whether you want to add meetings or reviews by hand.
 
+## What this plugin runs and sends
+
+This plugin contains only instructions (a skill). It has no hooks, no MCP server, no scripts, and no network calls of its own. When you run it, Claude Code uses the tools you already have:
+
+- **git (local, read-only):** `git log`, `git show`, and optionally `git fetch` (only if you agree) in the repositories you name. Nothing is committed or pushed.
+- **Jira (read-only):** searches through the Jira access you already connected (for example the Atlassian connector), only for your own tickets on the chosen day and your open tickets.
+- **Your settings:** reads a "Daily standup" block in `CLAUDE.md` if you created one. With your permission, it can write that block for you.
+
+The standup is shown only in your Claude session. The plugin does not post to Slack, Teams, email, or any other service, does not store your data, and does not send data to any server other than the git and Jira services you already use.
+
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs/en/quickstart) installed and signed in
@@ -39,7 +49,7 @@ Nothing is invented. If there is no activity, it says so and asks whether you wa
 
 ## Installation
 
-### Option A – install from this repository (recommended)
+### Install from this repository
 
 In your terminal:
 
@@ -63,13 +73,6 @@ claude plugin list
 ```
 
 You should see `daily-standup@airlangga-standup` with `✔ loaded`.
-
-### Option B – try it without installing
-
-```bash
-git clone https://github.com/airlanggadwigustian/daily-standup-plugin.git
-claude --plugin-dir ./daily-standup-plugin
-```
 
 ### Update / uninstall
 
@@ -132,8 +135,7 @@ Claude can write this block for you after the first run.
 daily-standup-plugin/
 ├── .claude-plugin/
 │   ├── plugin.json        # plugin manifest
-│   ├── marketplace.json   # lets people install from this repo
-│   └── icon.png
+│   └── marketplace.json   # lets people install from this repo
 └── skills/
     └── standup/
         ├── SKILL.md       # the workflow Claude follows
