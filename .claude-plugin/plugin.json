@@ -1,0 +1,14 @@
+{
+  "name": "daily-standup",
+  "displayName": "Daily Standup",
+  "description": "Summarize what you did on the previous working day from your own git commits and Jira activity, ready to paste into your standup channel.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Airlangga Dwi Gustian",
+    "url": "https://github.com/airlanggadwigustian"
+  },
+  "homepage": "https://github.com/airlanggadwigustian/daily-standup-plugin",
+  "repository": "https://github.com/airlanggadwigustian/daily-standup-plugin",
+  "license": "MIT",
+  "keywords": ["standup", "daily", "scrum", "jira", "git"]
+}

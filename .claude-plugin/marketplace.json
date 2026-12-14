@@ -1,0 +1,15 @@
+{
+  "name": "airlangga-standup",
+  "description": "Daily standup plugin for Claude Code by Airlangga Dwi Gustian.",
+  "owner": {
+    "name": "Airlangga Dwi Gustian",
+    "url": "https://github.com/airlanggadwigustian"
+  },
+  "plugins": [
+    {
+      "name": "daily-standup",
+      "source": "./",
+      "description": "Summarize your previous working day from git commits and Jira activity."
+    }
+  ]
+}
