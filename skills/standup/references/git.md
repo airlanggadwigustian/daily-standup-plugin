@@ -1,42 +1,32 @@
-# Git recipes for one day
+# Reading one day of git history
 
-Replace `<email>` and the dates. Dates are local time.
+Work in each repository the user named. Use the day chosen in step 1, from 00:00 to 24:00 local time.
 
-## Commits by me on one day
+## What to list
 
-```bash
-D=2026-12-11; N=2026-12-12
-git log --all --no-merges --author="<email>" \
-  --since="$D 00:00" --until="$N 00:00" \
-  --format='%h|%ad|%D|%s' --date=format:'%H:%M'
-```
+- Commits on **all branches**, not only the current one.
+- Only commits whose **author email** matches the user's email or emails. Names differ between machines, emails do not.
+- Leave out merge commits.
+- For each commit keep: short hash, time, branch names that point at it, and subject.
 
-`%D` shows branch names, which often contain the ticket key.
+## When the subject is unclear
 
-## Several repos at once
+Look at the list of files the commit changed and describe the work from that (for example "Sales form: validation and unit test").
 
-```bash
-for r in ~/work/repo-a ~/work/repo-b; do
-  echo "== $(basename "$r")"
-  git -C "$r" log --all --no-merges --author="<email>" \
-    --since="$D 00:00" --until="$N 00:00" --format='%h|%s'
-done
-```
+## What to skip
 
-## Which files changed (to describe work without a clear subject)
+- Root commits and commits that touch hundreds of files at once (snapshots, AI agent checkpoints).
+- Commits that only change lockfiles, coverage output, test reports, or generated code.
+- Duplicates from amends or cherry-picks: keep one per subject.
 
-```bash
-git show --stat --format='%s' <hash>
-```
+## Ticket keys
 
-## Skip noise
+Take the key from the subject or the branch name. A key is uppercase letters and digits, a hyphen, then digits, for example ABC-123. A commit may mention more than one key.
 
-- Root commits and commits touching hundreds of files (snapshots, AI-agent checkpoints).
-- Commits that only change lockfiles, `coverage/`, `test-results/`, or generated code.
-- Duplicate subjects from amends or cherry-picks: keep one.
+## Several repositories
 
-## Ticket key from subject or branch
+Repeat the same steps per repository and put the repository name in brackets only when the user works on more than one.
 
-```bash
-grep -oE '[A-Z][A-Z0-9]+-[0-9]+' <<< "<subject or branch>" | sort -u
-```
+## Fetching
+
+Fetching from the remote is optional. Do it only if the user agrees, and never pull, merge, commit, or push.

@@ -1,15 +1,23 @@
-# Save your settings once
+# Remembering the user's settings
 
-Add this block to the `CLAUDE.md` of the folder where you run Claude Code (or to `~/.claude/CLAUDE.md` for all projects). The skill reads it and skips the questions.
+After the first run, offer to remember these answers so the next standup needs no questions:
+
+- Git author emails, for example a work email and a personal email
+- Repositories to read
+- Jira site and project keys
+- Output language
+- Where the user pastes the standup (for reference only; the plugin never posts it)
+
+Save them as a short "Daily standup" note in the place the user prefers for project instructions or memory, and only with the user's permission. Show the note before saving it.
+
+Example note:
 
 ```markdown
 ## Daily standup
 
-- Git author emails: me@company.com, me@gmail.com
-- Repositories:
-  - C:\Project\client-a\web-admin
-  - C:\Project\client-b\mobile-app
-- Jira: mycompany.atlassian.net, projects ABC, XYZ
+- Git author emails: me at company, me at personal
+- Repositories: client-a web admin, client-b mobile app
+- Jira: company Jira, projects ABC and XYZ
 - Language: Indonesian with English tech terms
-- Post to: copy only (do not send)
+- Output: copy only, do not send
 ```

@@ -37,7 +37,7 @@ This plugin contains only instructions (a skill). It has no hooks, no MCP server
 
 - **git (local, read-only):** `git log`, `git show`, and optionally `git fetch` (only if you agree) in the repositories you name. Nothing is committed or pushed.
 - **Jira (read-only):** searches through the Jira access you already connected (for example the Atlassian connector), only for your own tickets on the chosen day and your open tickets.
-- **Your settings:** reads a "Daily standup" block in `CLAUDE.md` if you created one. With your permission, it can write that block for you.
+- **Your settings:** uses the "Daily standup" note you asked Claude to remember, if any. It saves that note only with your permission.
 
 The standup is shown only in your Claude session. The plugin does not post to Slack, Teams, email, or any other service, does not store your data, and does not send data to any server other than the git and Jira services you already use.
 
@@ -107,19 +107,9 @@ or run the command:
 
 ## First-time setup (optional, recommended)
 
-On the first run, Claude asks for your git email(s), repository paths, Jira projects, and language. To skip these questions every day, save them in `CLAUDE.md` in the folder where you run Claude Code, or in `~/.claude/CLAUDE.md` for all folders:
+On the first run, Claude asks for your git email(s), repository paths, Jira projects, and language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also just tell Claude, for example:
 
-```markdown
-## Daily standup
-
-- Git author emails: me@company.com, me@gmail.com
-- Repositories:
-  - C:\Project\client-a\web-admin
-  - C:\Project\client-b\mobile-app
-- Jira: mycompany.atlassian.net, projects ABC, XYZ
-- Language: Indonesian with English tech terms
-- Post to: copy only (do not send)
-```
+> Remember for my daily standup: git email me@company.com, repos web-admin and mobile-app, Jira projects ABC and XYZ, Indonesian with English tech terms.
 
 Claude can write this block for you after the first run.
 
@@ -142,7 +132,7 @@ daily-standup-plugin/
         └── references/
             ├── git.md     # one-day git queries
             ├── jira.md    # one-day JQL + today's open tickets
-            └── setup.md   # CLAUDE.md settings block
+            └── setup.md   # remembering your settings
 ```
 
 ## See also

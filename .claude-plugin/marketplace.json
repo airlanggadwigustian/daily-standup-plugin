@@ -2,8 +2,7 @@
   "name": "airlangga-standup",
   "description": "Daily standup plugin for Claude Code by Airlangga Dwi Gustian.",
   "owner": {
-    "name": "Airlangga Dwi Gustian",
-    "url": "https://github.com/airlanggadwigustian"
+    "name": "Airlangga Dwi Gustian"
   },
   "plugins": [
     {
