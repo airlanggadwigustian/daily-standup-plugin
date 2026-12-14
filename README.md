@@ -23,7 +23,7 @@ Today
 ## How it works
 
 1. **Picks the day**: yesterday on Tuesday to Friday, last Friday on Monday (weekend commits are included if there are any). You can ask for another date.
-2. **Reads your git history**: only commits authored with **your email**, across all branches of the repositories you name. Merges, snapshot or AI checkpoint commits, and duplicate amends or cherry-picks are skipped.
+2. **Reads your git history**: only commits authored with **your email**, across all branches of the projects you name. Merges, snapshot or AI checkpoint commits, and duplicate amends or cherry-picks are skipped.
 3. **Reads Jira** (optional): tickets you updated or moved that day, with the status change.
 4. **Merges** commits and Jira activity into **one bullet per ticket**, finished items first.
 5. **Lists today's work**: your Jira tickets in To Do, Open, or In Progress (active sprint if you use sprints), In Progress first, up to 10. Tickets you finished yesterday are left out.
@@ -35,7 +35,7 @@ Nothing is invented. If there is no activity, it says so and asks whether you wa
 
 This plugin contains only instructions (one skill). It has no hooks, no MCP server, no scripts, and no network calls of its own. When you use it, Claude works with access you already have:
 
-- **Git, read only:** reads the history of the local repositories you name. It never commits, pushes, or changes files. Fetching from the remote happens only if you agree.
+- **Git, read only:** reads the history of the local projects you name. It never commits, pushes, or changes files. Fetching from the remote happens only if you agree.
 - **Jira, read only:** searches your own tickets through the Jira access you already connected.
 - **Your settings:** uses the "Daily standup" note you asked Claude to remember, if any, and saves that note only with your permission.
 
@@ -44,16 +44,12 @@ The standup is shown only in your Claude session. The plugin does not post to Sl
 ## Requirements
 
 - Claude Code
-- Git and local copies of your repositories
+- Git and local copies of your projects
 - For the Today part and Jira status changes: Jira access for Claude, for example the Atlassian connector. Without Jira you still get the Yesterday part from git.
-
-## Installation
-
-Add **Daily Standup** from the Claude plugin directory, or add this GitHub repository as a plugin marketplace in Claude Code and install the plugin from it. After installing, start a new Claude Code session.
 
 ## Usage
 
-Open Claude Code in your project folder and just ask:
+After adding the plugin, open Claude Code in your project folder and just ask:
 
 > What did I work on yesterday?
 >
@@ -70,7 +66,7 @@ You can also add:
 
 ## First-time setup
 
-On the first run, Claude asks for your git email or emails, the repositories to read, your Jira projects, and the language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also tell Claude directly, for example:
+On the first run, Claude asks for your git email or emails, the projects to read, your Jira projects, and the language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also tell Claude directly, for example:
 
 > Remember for my daily standup: my work git email, repos web-admin and mobile-app, Jira projects ABC and XYZ, Indonesian with English tech terms.
 
