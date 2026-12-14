@@ -9,7 +9,7 @@
     {
       "name": "daily-standup",
       "source": "./",
-      "description": "Summarize your previous working day from git commits and Jira activity."
+      "description": "Daily standup from your git commits and Jira: yesterday's work and today's open tickets."
     }
   ]
 }

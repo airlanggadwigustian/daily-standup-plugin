@@ -22,13 +22,19 @@ To get the from/to status, read the issue changelog for that date.
 reporter = currentUser() AND created >= "2026-12-11" AND created < "2026-12-12"
 ```
 
-## For `full` mode only
+## Today: open and in-progress tickets
 
 ```text
-# today (suggestion)
-assignee = currentUser() AND sprint in openSprints() AND statusCategory != Done ORDER BY priority DESC
+assignee = currentUser() AND statusCategory in ("To Do", "In Progress")
+  AND status not in ("Blocked", "On Hold")
+ORDER BY statusCategory DESC, priority DESC, updated DESC
+```
 
-# blockers
+Add `AND sprint in openSprints()` when the project uses sprints.
+
+## Blockers (`full` mode only)
+
+```text
 assignee = currentUser() AND status in ("Blocked", "On Hold")
 ```
 

@@ -1,18 +1,30 @@
 ---
 name: standup
-description: Summarize what the user did on the previous working day (Monday covers Friday) from their own git commits and Jira activity, as a short bullet list ready to paste into a standup channel.
-when_to_use: User asks for their daily standup, daily update, "what did I do yesterday", laporan harian, or update daily.
+description: Write the user's daily standup - what they did on the previous working day (Monday covers Friday) from their own git commits and Jira activity, plus what to do today from their open and in-progress Jira tickets - ready to paste into a standup channel.
+when_to_use: User asks for their daily standup, daily update, "what did I do yesterday", "what should I do today", laporan harian, or update daily.
 argument-hint: "[date, e.g. 2026-12-11] [full]"
 ---
 
 # Daily Standup
 
-Write the user's standup for **one day only: the previous working day**. Every bullet must come from a commit the user authored or Jira activity by the user on that day. Never invent work.
+Write the user's standup in two parts:
+
+- **Yesterday**: the previous working day only. Every bullet comes from a commit the user authored or Jira activity by the user on that day.
+- **Today**: the user's Jira tickets that are open or in progress.
+
+Never invent work.
+
+**Hard rules**
+
+- Use only data you fetched in this session from git and Jira. Never copy the sample output from this plugin's README or from these instructions; the ticket keys there (`ABC-…`, `DEMO-…`) are fake.
+- If you cannot run git or reach Jira, stop and say exactly what is missing (no repo path, git not found, no Jira connector, no email). Do not produce a standup without data.
+- Before writing, state the date you used for Yesterday, its weekday, and the sources: e.g. "Fri 11 Dec 2026 · 3 commits in avantrade-fe-admin · 2 Jira updates".
 
 Arguments: `$ARGUMENTS`
 
 - A date (`2026-12-11`, `kemarin`, `jumat`) overrides the default day.
-- `full` / `lengkap` adds "Today" and "Blockers" sections (see the end). Without it, output only the previous day's work.
+- `full` / `lengkap` also adds a "Blockers" section (see the end).
+- `yesterday` / `kemarin aja` outputs only the Yesterday part.
 
 ## 1. Pick the day
 
@@ -61,6 +73,22 @@ status CHANGED BY currentUser() DURING ("<day>", "<day+1>")
 
 Record the status change (`In Progress → Done`, `→ Ready for Test`, ...).
 
+### Today: open and in-progress tickets
+
+Tickets assigned to the user that are not done:
+
+```text
+assignee = currentUser() AND statusCategory in ("To Do", "In Progress")
+  AND status not in ("Blocked", "On Hold")
+ORDER BY statusCategory DESC, priority DESC, updated DESC
+```
+
+- If the project uses sprints, add `AND sprint in openSprints()`. If that returns nothing, drop it.
+- In Progress first, then To Do / Open. Show the status and priority if it is High or above.
+- Limit to the 10 most relevant; mention how many more there are.
+- Tickets already finished yesterday must not appear here.
+- Without Jira access, use the user's local branches with unmerged commits as a hint and say it is a hint.
+
 ## 4. Merge and write
 
 - One bullet per ticket. Combine its commits and its Jira status change into one line.
@@ -72,11 +100,19 @@ Record the status change (`In Progress → Done`, `→ Ready for Test`, ...).
 Format:
 
 ```text
-**Update <day, e.g. Thu 11 Dec>**
+**Daily <today, e.g. Mon 14 Dec>**
+
+**Yesterday (<day, e.g. Fri 11 Dec>)**
 - [ABC-123] <what was done> → <status or "MR">
 - [ABC-130] <what was done>
 - <work without ticket>
+
+**Today**
+- [ABC-140] <summary> (In Progress)
+- [ABC-145] <summary> (To Do, High)
 ```
+
+Translate the section titles to the user's language (e.g. "Kemarin" / "Hari ini").
 
 Show it in the chat, ready to copy. Do not post it anywhere unless the user explicitly asks for that exact action.
 
@@ -86,5 +122,4 @@ If there is no activity at all, say so and ask whether the user worked on someth
 
 Only when the argument is `full` / `lengkap`, add:
 
-- **Today**: the user's tickets in progress or to do in the active sprint (`assignee = currentUser() AND sprint in openSprints() AND statusCategory != Done`). Mark it as a suggestion; the user decides.
-- **Blockers**: tickets in Blocked / On Hold status. Otherwise write `[fill in if any]`.
+- **Blockers**: tickets assigned to the user in Blocked / On Hold status. Otherwise write `[fill in if any]`.

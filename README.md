@@ -1,14 +1,23 @@
 # daily-standup
 
-A [Claude Code](https://code.claude.com/docs/en/overview) plugin that writes your **daily standup** from what you actually did on the **previous working day**: your own git commits and your Jira activity.
+A [Claude Code](https://code.claude.com/docs/en/overview) plugin that writes your **daily standup**:
 
-Ask *"what did I work on yesterday?"* and get this, ready to paste:
+- **Yesterday**: what you actually did on the **previous working day**, from your own git commits and Jira activity.
+- **Today**: what is on your plate, from your **open and in-progress** Jira tickets.
+
+Ask *"bikin daily dong"* or *"what did I work on yesterday?"* and get something like this (sample format, fake tickets), ready to paste:
 
 ```text
-**Update Thu 11 Dec**
-- [ABC-5239] Update unit test SearchSalesModal for activeOnly filter → Done
-- [ABC-5423] Sales: disable Supervisor field when editing level "Sales" → MR
-- [ABC-5049] District & Sub-District: fix value for inactive parent
+**Daily Mon 14 Dec**
+
+**Yesterday (Fri 11 Dec)**
+- [ABC-5239] Update ... → Done
+- [ABC-5240] Edit ... → MR
+- [ABC-5241] Create ...
+
+**Today**
+- [ABC-5242] Update ... (In Progress)
+- [ABC-5243] Create ... (To Do)
 ```
 
 ## How it works
@@ -17,7 +26,8 @@ Ask *"what did I work on yesterday?"* and get this, ready to paste:
 2. **Reads git**: commits authored by **your email only**, across all branches of the repos you list. Merges, snapshot/AI-checkpoint commits, and duplicate amends/cherry-picks are skipped.
 3. **Reads Jira** (optional): tickets you updated or moved that day, with the status change.
 4. **Merges** commits and Jira activity into **one bullet per ticket**, finished items first.
-5. **Shows** the result in the chat. It never posts to Slack, Teams, or anywhere else unless you explicitly ask.
+5. **Lists today's work**: your Jira tickets in To Do / Open and In Progress (active sprint if you use sprints), In Progress first, up to 10. Tickets you finished yesterday are left out.
+6. **Shows** the result in the chat. It never posts to Slack, Teams, or anywhere else unless you explicitly ask.
 
 Nothing is invented. If there is no activity, it says so and asks whether you want to add meetings or reviews by hand.
 
@@ -25,7 +35,7 @@ Nothing is invented. If there is no activity, it says so and asks whether you wa
 
 - [Claude Code](https://code.claude.com/docs/en/quickstart) installed and signed in
 - `git` and local clones of your repositories
-- Optional: Jira access for Claude (Atlassian connector recommended, or a Jira CLI)
+- Jira access for Claude for the **Today** part and status changes (Atlassian connector recommended, or a Jira CLI). Without Jira, you still get **Yesterday** from git.
 
 ## Installation
 
@@ -86,10 +96,11 @@ or run the command:
 
 | Command | Result |
 |---|---|
-| `/daily-standup:standup` | Previous working day (Monday → Friday) |
-| `/daily-standup:standup 2026-12-09` | A specific date |
-| `/daily-standup:standup jumat` | Last Friday (natural language works) |
-| `/daily-standup:standup full` | Also adds **Today** (from your active sprint) and **Blockers** |
+| `/daily-standup:standup` | Yesterday (previous working day; Monday → Friday) + Today (open / in-progress tickets) |
+| `/daily-standup:standup 2026-12-09` | Use a specific date for the Yesterday part |
+| `/daily-standup:standup jumat` | Natural language works too |
+| `/daily-standup:standup kemarin aja` | Only the Yesterday part |
+| `/daily-standup:standup full` | Also adds **Blockers** (tickets in Blocked / On Hold) |
 
 ## First-time setup (optional, recommended)
 
@@ -128,7 +139,7 @@ daily-standup-plugin/
         ├── SKILL.md       # the workflow Claude follows
         └── references/
             ├── git.md     # one-day git queries
-            ├── jira.md    # one-day JQL
+            ├── jira.md    # one-day JQL + today's open tickets
             └── setup.md   # CLAUDE.md settings block
 ```
 
