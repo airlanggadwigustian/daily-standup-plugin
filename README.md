@@ -35,21 +35,20 @@ Nothing is invented. If there is no activity, it says so and asks whether you wa
 
 This plugin contains only instructions (one skill). It has no hooks, no MCP server, no scripts, and no network calls of its own. When you use it, Claude works with access you already have:
 
-- **Git, read only:** reads the history of the local projects you name. It never commits, pushes, or changes files. Fetching from the remote happens only if you agree.
+- **Git, read only:** reads the history of the local projects you name. It never commits, pushes, or changes files.
 - **Jira, read only:** searches your own tickets through the Jira access you already connected.
 - **Your settings:** uses the "Daily standup" note you asked Claude to remember, if any, and saves that note only with your permission.
 
 The standup is shown only in your Claude session. The plugin does not post to Slack, Teams, email, or any other service, does not store your data, and does not send data anywhere other than the git and Jira services you already use.
 
-## Requirements
+## What it reads
 
-- Claude Code
-- Git and local copies of your projects
-- For the Today part and Jira status changes: Jira access for Claude, for example the Atlassian connector. Without Jira you still get the Yesterday part from git.
+- Your local git history, for the Yesterday part.
+- Jira, when Claude already has access to it (for example through the Atlassian connector), for the Today part and status changes. Without Jira you still get the Yesterday part from git.
 
 ## Usage
 
-After adding the plugin, open Claude Code in your project folder and just ask:
+Open Claude Code in your project folder and just ask:
 
 > What did I work on yesterday?
 >
@@ -64,9 +63,9 @@ You can also add:
 | "kemarin aja" or "yesterday only" | Only the Yesterday part |
 | "full" or "lengkap" | Also adds Blockers (tickets in Blocked or On Hold) |
 
-## First-time setup
+## Remembering your details
 
-On the first run, Claude asks for your git email or emails, the projects to read, your Jira projects, and the language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also tell Claude directly, for example:
+The first time, Claude asks for your git email or emails, the projects to read, your Jira projects, and the language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also tell Claude directly, for example:
 
 > Remember for my daily standup: my work git email, repos web-admin and mobile-app, Jira projects ABC and XYZ, Indonesian with English tech terms.
 
