@@ -1,6 +1,6 @@
 # daily-standup
 
-A [Claude Code](https://code.claude.com/docs/en/overview) plugin that writes your **daily standup**:
+A Claude Code plugin that writes your **daily standup**:
 
 - **Yesterday**: what you actually did on the **previous working day**, from your own git commits and Jira activity.
 - **Today**: what is on your plate, from your **open and in-progress** Jira tickets.
@@ -8,137 +8,82 @@ A [Claude Code](https://code.claude.com/docs/en/overview) plugin that writes you
 Ask *"bikin daily dong"* or *"what did I work on yesterday?"* and get something like this (sample format, fake tickets), ready to paste:
 
 ```text
-**Daily Mon 14 Dec**
+Daily Mon 14 Dec
 
-**Yesterday (Fri 11 Dec)**
+Yesterday (Fri 11 Dec)
 - [ABC-5239] Update ... → Done
 - [ABC-5240] Edit ... → MR
 - [ABC-5241] Create ...
 
-**Today**
+Today
 - [ABC-5242] Update ... (In Progress)
 - [ABC-5243] Create ... (To Do)
 ```
 
 ## How it works
 
-1. **Picks the day**: yesterday on Tuesday–Friday, last Friday on Monday (weekend commits are included if there are any). You can pass another date.
-2. **Reads git**: commits authored by **your email only**, across all branches of the repos you list. Merges, snapshot/AI-checkpoint commits, and duplicate amends/cherry-picks are skipped.
+1. **Picks the day**: yesterday on Tuesday to Friday, last Friday on Monday (weekend commits are included if there are any). You can ask for another date.
+2. **Reads your git history**: only commits authored with **your email**, across all branches of the repositories you name. Merges, snapshot or AI checkpoint commits, and duplicate amends or cherry-picks are skipped.
 3. **Reads Jira** (optional): tickets you updated or moved that day, with the status change.
 4. **Merges** commits and Jira activity into **one bullet per ticket**, finished items first.
-5. **Lists today's work**: your Jira tickets in To Do / Open and In Progress (active sprint if you use sprints), In Progress first, up to 10. Tickets you finished yesterday are left out.
-6. **Shows** the result in the chat. It never posts to Slack, Teams, or anywhere else unless you explicitly ask.
+5. **Lists today's work**: your Jira tickets in To Do, Open, or In Progress (active sprint if you use sprints), In Progress first, up to 10. Tickets you finished yesterday are left out.
+6. **Shows** the result in the chat.
 
 Nothing is invented. If there is no activity, it says so and asks whether you want to add meetings or reviews by hand.
 
-## What this plugin runs and sends
+## Privacy
 
-This plugin contains only instructions (a skill). It has no hooks, no MCP server, no scripts, and no network calls of its own. When you run it, Claude Code uses the tools you already have:
+This plugin contains only instructions (one skill). It has no hooks, no MCP server, no scripts, and no network calls of its own. When you use it, Claude works with access you already have:
 
-- **git (local, read-only):** `git log`, `git show`, and optionally `git fetch` (only if you agree) in the repositories you name. Nothing is committed or pushed.
-- **Jira (read-only):** searches through the Jira access you already connected (for example the Atlassian connector), only for your own tickets on the chosen day and your open tickets.
-- **Your settings:** uses the "Daily standup" note you asked Claude to remember, if any. It saves that note only with your permission.
+- **Git, read only:** reads the history of the local repositories you name. It never commits, pushes, or changes files. Fetching from the remote happens only if you agree.
+- **Jira, read only:** searches your own tickets through the Jira access you already connected.
+- **Your settings:** uses the "Daily standup" note you asked Claude to remember, if any, and saves that note only with your permission.
 
-The standup is shown only in your Claude session. The plugin does not post to Slack, Teams, email, or any other service, does not store your data, and does not send data to any server other than the git and Jira services you already use.
+The standup is shown only in your Claude session. The plugin does not post to Slack, Teams, email, or any other service, does not store your data, and does not send data anywhere other than the git and Jira services you already use.
 
 ## Requirements
 
-- [Claude Code](https://code.claude.com/docs/en/quickstart) installed and signed in
-- `git` and local clones of your repositories
-- Jira access for Claude for the **Today** part and status changes (Atlassian connector recommended, or a Jira CLI). Without Jira, you still get **Yesterday** from git.
+- Claude Code
+- Git and local copies of your repositories
+- For the Today part and Jira status changes: Jira access for Claude, for example the Atlassian connector. Without Jira you still get the Yesterday part from git.
 
 ## Installation
 
-### Install from this repository
-
-In your terminal:
-
-```bash
-claude plugin marketplace add airlanggadwigustian/daily-standup-plugin
-claude plugin install daily-standup@airlangga-standup
-```
-
-Or, inside a Claude Code session:
-
-```text
-/plugin install daily-standup --marketplace airlanggadwigustian/daily-standup-plugin
-```
-
-Restart Claude Code (or run `/reload-plugins`).
-
-Check that it is installed:
-
-```bash
-claude plugin list
-```
-
-You should see `daily-standup@airlangga-standup` with `✔ loaded`.
-
-### Update / uninstall
-
-```bash
-claude plugin update daily-standup@airlangga-standup
-claude plugin uninstall daily-standup@airlangga-standup
-```
+Add **Daily Standup** from the Claude plugin directory, or add this GitHub repository as a plugin marketplace in Claude Code and install the plugin from it. After installing, start a new Claude Code session.
 
 ## Usage
 
-Open Claude Code in your project folder (or any folder) and either just ask:
+Open Claude Code in your project folder and just ask:
 
 > What did I work on yesterday?
 >
 > Bikin update daily dong
 
-or run the command:
+You can also add:
 
-```text
-/daily-standup:standup
-```
-
-### Options
-
-| Command | Result |
+| Add to your request | Result |
 |---|---|
-| `/daily-standup:standup` | Yesterday (previous working day; Monday → Friday) + Today (open / in-progress tickets) |
-| `/daily-standup:standup 2026-12-09` | Use a specific date for the Yesterday part |
-| `/daily-standup:standup jumat` | Natural language works too |
-| `/daily-standup:standup kemarin aja` | Only the Yesterday part |
-| `/daily-standup:standup full` | Also adds **Blockers** (tickets in Blocked / On Hold) |
+| nothing | Yesterday (previous working day; Monday covers Friday) plus Today |
+| a date, for example 2026-12-09 or "jumat" | Use that day for the Yesterday part |
+| "kemarin aja" or "yesterday only" | Only the Yesterday part |
+| "full" or "lengkap" | Also adds Blockers (tickets in Blocked or On Hold) |
 
-## First-time setup (optional, recommended)
+## First-time setup
 
-On the first run, Claude asks for your git email(s), repository paths, Jira projects, and language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also just tell Claude, for example:
+On the first run, Claude asks for your git email or emails, the repositories to read, your Jira projects, and the language. At the end it offers to remember them as a short "Daily standup" note, so you are not asked again. You can also tell Claude directly, for example:
 
-> Remember for my daily standup: git email me@company.com, repos web-admin and mobile-app, Jira projects ABC and XYZ, Indonesian with English tech terms.
-
-Claude can write this block for you after the first run.
+> Remember for my daily standup: my work git email, repos web-admin and mobile-app, Jira projects ABC and XYZ, Indonesian with English tech terms.
 
 ## Tips
 
-- Commit with the ticket key in the message or branch (`[ABC-123] ...`, `ABC-123-fix-login`). That is how commits and Jira tickets are matched.
+- Put the ticket key in the commit message or branch name, for example "[ABC-123] fix login" or a branch named ABC-123-fix-login. That is how commits and Jira tickets are matched.
 - Run it before standup, read it for 10 seconds, then paste.
-- Work outside git/Jira (meetings, code review, support) is not visible to the plugin. Add it by hand.
-
-## Project structure
-
-```
-daily-standup-plugin/
-├── .claude-plugin/
-│   ├── plugin.json        # plugin manifest
-│   └── marketplace.json   # lets people install from this repo
-└── skills/
-    └── standup/
-        ├── SKILL.md       # the workflow Claude follows
-        └── references/
-            ├── git.md     # one-day git queries
-            ├── jira.md    # one-day JQL + today's open tickets
-            └── setup.md   # remembering your settings
-```
+- Work outside git and Jira (meetings, code review, support) is not visible to the plugin. Add it by hand.
 
 ## See also
 
-- [perf-checkin](https://github.com/airlanggadwigustian/perf-checkin-plugin): draft your yearly performance check-in from the same sources.
+- perf-checkin: draft your yearly performance check-in from the same sources, by the same author.
 
 ## License
 
-[MIT](LICENSE) © 2026 Airlangga Dwi Gustian
+MIT, see the LICENSE file. © 2026 Airlangga Dwi Gustian
